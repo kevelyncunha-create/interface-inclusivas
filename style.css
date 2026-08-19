@@ -1,0 +1,113 @@
+    /* RESET E VARIÁVEIS DE CORES (ALTO CONTRASTE) */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 22px; /* Fonte ampliada para fácil leitura */
+      line-height: 1.6;
+      background-color: #F4F6F8;
+      color: #1A1A1A; /* Alto contraste com o fundo */
+      padding: 20px;
+    }
+
+    /* CABEÇALHO */
+    header {
+      background-color: #004085; /* Azul escuro seguro */
+      color: #FFFFFF;
+      padding: 30px 20px;
+      text-align: center;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    header h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 24px;
+    }
+
+    /* CONTAINER PRINCIPAL */
+    main {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* SEÇÃO DE DICAS (CARDS) */
+    .card {
+      background-color: #FFFFFF;
+      border: 3px solid #004085;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .card h2 {
+      font-size: 26px;
+      color: #004085;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card p {
+      margin-bottom: 15px;
+    }
+
+    /* DESTAQUES E ALERTAS */
+    .alerta {
+      background-color: #FFF3CD;
+      border-left: 8px solid #856404;
+      padding: 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      color: #856404;
+    }
+
+    /* LISTAS ACESSÍVEIS */
+    ul {
+      margin-left: 30px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    /* BOTÃO DE EMERGÊNCIA / AJUDA */
+    .btn-ajuda {
+      display: block;
+      width: 100%;
+      background-color: #28A745; /* Verde legível */
+      color: #FFFFFF;
+      text-align: center;
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 30px;
+      border: none;
+    }
+
+    .btn-ajuda:hover, .btn-ajuda:focus {
+      background-color: #1E7E34;
+      outline: 4px solid #FFD700; /* Foco visível para navegação por teclado */
+    }
+
+    /* RODAPÉ */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      font-size: 18px;
+      color: #555555;
+    }

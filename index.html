@@ -3,52 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Guia de Segurança Digital para a Terceira Idade</title>
+  <title>Guia de Segurança Digital</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- Barra de Acessibilidade -->
+  <nav class="barra-acessibilidade" aria-label="Controles de acessibilidade">
+    <div class="controles">
+      <button onclick="alterarTamanhoFonte(2)" aria-label="Aumentar tamanho do texto">A +</button>
+      <button onclick="alterarTamanhoFonte(-2)" aria-label="Diminuir tamanho do texto">A -</button>
+      <button id="btn-ler" onclick="alternarLeitura()" aria-label="Ouvir o texto da página">🔊 Ouvir Página</button>
+    </div>
+  </nav>
+
   <header>
     <h1>Segurança na Internet</h1>
-    <p>Aprenda a navegar com tranqulidade e proteção</p>
+    <p>Dicas simples para navegar com tranquilidade</p>
   </header>
 
-  <main>
+  <main id="conteudo-principal">
+    
+    <article class="card">
+      <h2>1. Mensagens Suspeitas</h2>
+      <p>Desconfie de mensagens no WhatsApp ou SMS pedindo dinheiro urgente, mesmo que venham de fotos de familiares.</p>
+      <p><strong>O que fazer:</strong> Ligue diretamente para o seu familiar antes de fazer qualquer transferência.</p>
+    </article>
 
-    <section class="card">
-      <h2>1. Cuidado com Mensagens Estranhas</h2>
-      <p>Se você receber uma mensagem no WhatsApp ou SMS pedindo dinheiro urgente, <strong>não pague imediatamente</strong>.</p>
-      <div class="alerta">
-        ⚠️ <strong>O que fazer:</strong> Ligue diretamente para o seu familiar ou amigo para confirmar se é ele mesmo quem está pedindo.
-      </div>
-    </section>
-
-    <section class="card">
+    <article class="card">
       <h2>2. Senhas Seguras</h2>
-      <p>Sua senha é como a chave da sua casa. Siga estas orientações simples:</p>
-      <ul>
-        <li>Não use datas de aniversário ou "123456".</li>
-        <li>Misture letras e números.</li>
-        <li>Nunca anote senhas em papéis perto do computador.</li>
-      </ul>
-    </section>
+      <p>Evite usar datas de nascimento ou sequências simples como "123456" em suas contas bancárias e aplicativos.</p>
+      <p><strong>O que fazer:</strong> Anote suas senhas em um caderno seguro mantido em casa e não compartilhe com estranhos.</p>
+    </article>
 
-    <section class="card">
-      <h2>3. Links e Chamadas de Banco</h2>
-      <p>Os bancos <strong>nunca</strong> ligam pedindo sua senha ou pedindo para você clicar em links para recadastrar dados.</p>
-      <div class="alerta">
-        ⚠️ <strong>Regra de ouro:</strong> Recebeu uma ligação suspeita? Desligue e vá até a sua agência ou ligue no número do cartão.
-      </div>
-    </section>
+    <article class="card">
+      <h2>3. Links e Anúncios</h2>
+      <p>Não clique em links que prometem prêmios, sorteios ou descontos excessivos recebidos por mensagem.</p>
+      <p><strong>O que fazer:</strong> Na dúvida, peça ajuda a uma pessoa de sua confiança antes de tocar na tela.</p>
+    </article>
 
-    <a href="tel:190" class="btn-ajuda">
-      Precisa de ajuda urgente? Clique aqui
-    </a>
+    <article class="card alerta">
+      <h2>Precisa de ajuda urgente?</h2>
+      <p>Se você acha que caiu em um golpe financeiro, entre em contato imediatamente com o seu banco.</p>
+      <a href="tel:190" class="btn-alerta">Ligar para a Polícia (190)</a>
+    </article>
 
   </main>
 
   <footer>
-    <p>Guia Acessível de Segurança Digital &copy; 2026</p>
+    <p>Guia de Acessibilidade Digital - Mantenha este aplicativo aberto para consultar sempre que precisar.</p>
   </footer>
+
+  <script>
+    // Função para alterar tamanho da fonte
+    function alterarTamanhoFonte(delta) {
+      const elemento = document.body;
+      const estilo = window.getComputedStyle(elemento, null).getPropertyValue('font-size');
+      const tamanhoAtual = parseFloat(estilo);
+      
+      // Limites de tamanho (entre 16px e 36px)
+      if ((delta > 0 && tamanhoAtual < 36) || (delta < 0 && tamanhoAtual > 16)) {
+        elemento.style.fontSize = (tamanhoAtual + delta) + 'px';
+      }
+    }
+
+    // Função para leitura em voz alta
+    let lendo = false;
+    function alternarLeitura() {
+      const btn = document.getElementById('btn-ler');
+      
+      if (lendo) {
+        window.speechSynthesis.cancel();
+        lendo = false;
+        btn.textContent = '🔊 Ouvir Página';
+      } else {
+        const texto = document.getElementById('conteudo-principal').innerText;
+        const mensagem = new SpeechSynthesisUtterance(texto);
+        mensagem.lang = 'pt-BR';
+        mensagem.rate = 0.9; // Velocidade levemente reduzida para facilitar a compreensão
+        
+        mensagem.onend = function() {
+          lendo = false;
+          btn.textContent = '🔊 Ouvir Página';
+        };
+
+        window.speechSynthesis.speak(mensagem);
+        lendo = true;
+        btn.textContent = '⏹️ Parar Leitura';
+      }
+    }
+  </script>
 
 </body>
 </html>

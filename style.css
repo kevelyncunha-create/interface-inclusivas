@@ -1,113 +1,140 @@
-    /* RESET E VARIÁVEIS DE CORES (ALTO CONTRASTE) */
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+/* Reset Básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      font-size: 22px; /* Fonte ampliada para fácil leitura */
-      line-height: 1.6;
-      background-color: #F4F6F8;
-      color: #1A1A1A; /* Alto contraste com o fundo */
-      padding: 20px;
-    }
+/* Configuração Geral - Alto Contraste Nativo */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 1.6;
+  background-color: #000000; /* Fundo preto para máximo contraste */
+  color: #ffffff;            /* Texto branco para legibilidade */
+  padding: 15px;
+}
 
-    /* CABEÇALHO */
-    header {
-      background-color: #004085; /* Azul escuro seguro */
-      color: #FFFFFF;
-      padding: 30px 20px;
-      text-align: center;
-      border-radius: 12px;
-      margin-bottom: 30px;
-    }
+/* Barra Fixo de Controles de Acessibilidade */
+.barra-acessibilidade {
+  background-color: #1a1a1a;
+  border-bottom: 3px solid #ffcc00;
+  padding: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-bottom: 20px;
+}
 
-    header h1 {
-      font-size: 32px;
-      margin-bottom: 10px;
-    }
+.controles {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 
-    header p {
-      font-size: 24px;
-    }
+.controles button {
+  background-color: #ffcc00; /* Amarelo vibrante de alto contraste */
+  color: #000000;
+  border: 2px solid #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
 
-    /* CONTAINER PRINCIPAL */
-    main {
-      max-width: 800px;
-      margin: 0 auto;
-    }
+.controles button:hover,
+.controles button:focus {
+  background-color: #ffffff;
+  color: #000000;
+  outline: 3px solid #ffcc00;
+}
 
-    /* SEÇÃO DE DICAS (CARDS) */
-    .card {
-      background-color: #FFFFFF;
-      border: 3px solid #8fc27b;
-      border-radius: 12px;
-      padding: 25px;
-      margin-bottom: 25px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
+/* Cabeçalho */
+header {
+  background-color: #1a1a1a;
+  border: 3px solid #ffcc00;
+  color: #ffffff;
+  text-align: center;
+  padding: 20px 15px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
-    .card h2 {
-      font-size: 26px;
-      color: #004085;
-      margin-bottom: 15px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+header h1 {
+  font-size: 1.8em;
+  color: #ffcc00;
+  margin-bottom: 8px;
+}
 
-    .card p {
-      margin-bottom: 15px;
-    }
+/* Conteúdo Principal */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
 
-    /* DESTAQUES E ALERTAS */
-    .alerta {
-      background-color: #FFF3CD;
-      border-left: 8px solid #856404;
-      padding: 15px;
-      border-radius: 6px;
-      font-weight: bold;
-      color: #856404;
-    }
+/* Cartões de Conteúdo */
+.card {
+  background-color: #1a1a1a;
+  border: 3px solid #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
 
-    /* LISTAS ACESSÍVEIS */
-    ul {
-      margin-left: 30px;
-      margin-bottom: 15px;
-    }
+.card h2 {
+  color: #ffcc00;
+  font-size: 1.4em;
+  margin-bottom: 10px;
+}
 
-    li {
-      margin-bottom: 10px;
-    }
+.card p {
+  margin-bottom: 12px;
+}
 
-    /* BOTÃO DE EMERGÊNCIA / AJUDA */
-    .btn-ajuda {
-      display: block;
-      width: 100%;
-      background-color: #28A745; /* Verde legível */
-      color: #FFFFFF;
-      text-align: center;
-      text-decoration: none;
-      font-size: 24px;
-      font-weight: bold;
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 30px;
-      border: none;
-    }
+.card strong {
+  color: #ffcc00;
+}
 
-    .btn-ajuda:hover, .btn-ajuda:focus {
-      background-color: #1E7E34;
-      outline: 4px solid #FFD700; /* Foco visível para navegação por teclado */
-    }
+/* Estilo do Bloco de Alerta */
+.card.alerta {
+  border-color: #ff4444;
+}
 
-    /* RODAPÉ */
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      padding: 20px;
-      font-size: 18px;
-      color: #555555;
-    }
+.btn-alerta {
+  display: block;
+  background-color: #ff4444;
+  color: #ffffff;
+  font-size: 1.1em;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+  margin-top: 15px;
+  text-align: center;
+  width: 100%;
+}
+
+.btn-alerta:hover,
+.btn-alerta:focus {
+  background-color: #ffffff;
+  color: #ff4444;
+}
+
+/* Rodapé */
+footer {
+  text-align: center;
+  max-width: 800px;
+  margin: 30px auto 0 auto;
+  padding: 15px;
+  font-size: 0.9em;
+  color: #cccccc;
+  border-top: 1px solid #333333;
+}
